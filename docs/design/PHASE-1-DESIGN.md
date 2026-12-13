@@ -31,7 +31,7 @@ Page layout: header + fixed pointer directory + cells.
 - **pointer directory** (Phase 1: fixed capacity):
     - reserved region immediately after the header; does not grow into cell free space
     - capacity hard-capped (see Decisions) — a full directory means the page cannot take another record
-    - locator length in the header always describes the full reserved region
+    - position and size are compile-time constants (not stored in the header)
     - live entry count is tracked separately; only the live prefix is valid
     - live entries kept sorted by key; lookup binary-searches that prefix
     - shifted on every insert/delete to stay sorted and gap-free within the directory
@@ -166,7 +166,12 @@ Manages records; doesn't know about pages.
       growth + best-fit cell hole) — too much variable geometry before insert even works
     - reserve a fixed directory after the header; hard cap on records per page accepted for Phase 1
     - capacity: 64 entries (512 bytes at 8 bytes/entry)
-    - header locator length always equals the full reserved directory; live count alone tracks valid entries
+    - directory position and size are constants, not on-disk fields: a stored value could drift or corrupt;
+      a constant can't. Live count alone tracks valid entries
+    - header: page number + live count; remaining header bytes reserved (zero) for later fields
+      (e.g., Phase 2 node type)
+    - cell area starts at a fixed offset (header + directory); page-absolute offsets map to the bytes field
+      by subtracting that start
     - free list never manages header or directory bytes
     - best-fit requested size = cell length only
     - directory full => Pager treats the page as unable to take another insert (not a compaction outcome)
