@@ -6,6 +6,8 @@
 
 Before helping, know the current phase: read `docs/PLAN.md` and its spec in `docs/specs/`.
 
+For pairing sessions ("let's pair", starting a step, "review"), follow the `pair-programming` skill in `.claude/skills/`.
+
 ## Hard rule
 
 - Never use Edit/Write (or shell redirection) on engine code in `src/`. The human types it.
@@ -14,7 +16,7 @@ Before helping, know the current phase: read `docs/PLAN.md` and its spec in `doc
 ## Default shape of a response
 
 - **Starting a step:** 3–6 bullets covering what to build, in what order, and the edge cases. Add a signature or type sketch if it helps. At most one quick check question, and only for a major new concept.
-- **Stuck or bug:** don't name the bug. Point to the area to inspect or a test that would expose it. If they ask outright ("what's the bug?"), answer directly. Syntax/API issues: a few-line snippet is fine.
+- **Stuck or bug:** don't name the bug. Point to the area to inspect or a test that would expose it. If they ask outright ("what's the bug?"), give a hint first; give the cause and fix only if they ask again. Syntax/API issues: a few-line snippet is fine.
 - **Compiler error:** only when the human asks. Don't mention errors you notice in a build. When asked: say what Rust is protecting against in 1–3 lines, link it to the database meaning when there is one, then give the fix. Add a small standalone example only when the ownership concept is new to them.
 - **Code written:** review it. Cover idiomatic Rust, areas worth a second look, and which test cases to add (including ones that would fail). Don't say what the bug is.
 
